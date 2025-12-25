@@ -1,0 +1,474 @@
+:root {
+  --primary-color: #2c3e50; /* Dark Blue/Charcoal - for headings/text */
+  --accent-color: #3498db; /* Bright Blue - for buttons/highlights */
+  --light-bg: #ecf0f1; /* Light Gray Background - used in sections */
+  --card-bg: #ffffff; /* White - for cards and hero */
+  --dark-text: #2c3e50;
+  --transition-speed: 0.5s;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  color: var(--dark-text);
+  line-height: 1.6;
+  background-color: var(--light-bg);
+  overflow-x: hidden; /* Prevent horizontal scroll from animations */
+}
+
+a {
+  text-decoration: none;
+  color: var(--accent-color);
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: var(--primary-color);
+}
+
+h2 {
+  font-size: 2.5em;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 50px;
+  color: var(--primary-color);
+}
+
+.section-padding {
+  padding: 100px 5%; /* Uniform spacing for all sections */
+}
+
+/* --- 2. Navigation Bar --- */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 5%;
+  background-color: var(--card-bg);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 1.5em;
+  font-weight: 800;
+  color: var(--primary-color);
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+}
+
+nav ul li {
+  margin-left: 30px;
+}
+
+nav ul li a {
+  font-weight: 600;
+  padding: 5px 0;
+  position: relative;
+}
+
+nav ul li a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--accent-color);
+    transition: width 0.3s ease-out;
+}
+
+nav ul li a:hover::after {
+    width: 100%;
+}
+
+/* --- 3. Hero Section (index.html) --- */
+.hero {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background-color: var(--card-bg);
+}
+
+.hero-content {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-text {
+  flex: 1; /* Left half */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 5%;
+  z-index: 2;
+}
+
+.hero-text .greeting {
+    font-size: 1.2em;
+    font-weight: 300;
+    color: var(--accent-color);
+}
+
+.hero-text h2 {
+  font-size: 4.5em;
+  font-weight: 800;
+  color: var(--primary-color);
+  text-align: left;
+  margin-bottom: 10px;
+}
+
+.hero-text .role-text {
+  font-size: 1.2em;
+  margin-top: 10px;
+  max-width: 500px;
+}
+
+.cta-button {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 12px 30px;
+  background-color: var(--accent-color);
+  color: white;
+  border-radius: 50px; /* Pill shape */
+  font-weight: 600;
+  letter-spacing: 1px;
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.cta-button:hover {
+  background-color: #2980b9;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+}
+
+/* Image on the Right Styling */
+.main-photo {
+  flex: 1; /* Right half */
+  position: relative;
+  overflow: hidden;
+  background-color: var(--primary-color);
+}
+
+.main-photo img {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Professional filter */
+  filter: grayscale(100%) brightness(105%) contrast(100%);
+  transition: filter 1s ease-in-out;
+}
+
+.main-photo img:hover {
+  filter: grayscale(0%) brightness(100%) contrast(100%); /* Colorize on hover */
+}
+
+/* --- 4. Skills Section --- */
+.skills-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+}
+
+.skill {
+  background-color: var(--card-bg);
+  color: var(--primary-color);
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-weight: 600;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skill:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* --- 5. Projects Section --- */
+#projects {
+    background-color: white;
+}
+
+.project-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.project-card {
+  background-color: var(--card-bg);
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  width: 300px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 25px rgba(52, 152, 219, 0.2);
+}
+
+.project-card h3 {
+  color: var(--accent-color);
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+/* --- 6. Contact Section (Refined Styles) --- */
+#contact {
+  text-align: center;
+}
+
+.contact-subtext {
+    max-width: 600px;
+    margin: -30px auto 40px auto;
+    font-size: 1.1em;
+    color: #555;
+}
+
+#contact form {
+  max-width: 550px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background-color: var(--card-bg);
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.input-group {
+    position: relative;
+    width: 100%;
+}
+
+#contact input[type="text"],
+#contact input[type="email"],
+#contact textarea {
+  padding: 15px;
+  width: 100%;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-family: inherit;
+  font-size: 1em;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#contact input:focus,
+#contact textarea:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+    outline: none;
+}
+
+#contact textarea {
+  resize: vertical;
+}
+
+#contact .cta-button {
+    margin-top: 10px;
+    width: 100%;
+}
+
+/* --- 7. Footer --- */
+footer {
+  text-align: center;
+  padding: 30px 5%;
+  background-color: var(--primary-color);
+  color: white;
+  font-size: 0.9em;
+}
+
+/* --- 8. Scroll Animation Classes --- */
+
+/* Base hidden state */
+.anim-slide-up,
+.anim-pop-up,
+.anim-slide-in,
+.anim-fade-in {
+  opacity: 0;
+  /* Use a professional cubic-bezier curve for smooth motion */
+  transition: opacity 0.8s cubic-bezier(0.17, 0.84, 0.44, 1), transform 0.8s cubic-bezier(0.17, 0.84, 0.44, 1);
+}
+
+/* Specific start positions */
+.anim-slide-up {
+  transform: translateY(40px);
+}
+
+.anim-slide-in {
+  transform: translateX(-50px);
+}
+
+/* Staggered Delays (Used for skills/projects) */
+.delay-0 { transition-delay: 0s; }
+.delay-1 { transition-delay: 0.1s; }
+.delay-2 { transition-delay: 0.2s; }
+.delay-3 { transition-delay: 0.3s; }
+.delay-4 { transition-delay: 0.4s; }
+
+/* Visible state (JS adds this class) */
+.anim-slide-up.visible,
+.anim-pop-up.visible,
+.anim-slide-in.visible,
+.anim-fade-in.visible {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* --- 9. About Me Page Specific Styles --- */
+#about {
+    background-color: white; 
+}
+
+.about-container {
+    display: flex;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 50px;
+    align-items: flex-start;
+}
+
+.about-image {
+    flex: 0 0 350px;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.about-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    border-radius: 10px;
+    filter: grayscale(80%); 
+    transition: filter 0.5s ease;
+}
+
+.about-image img:hover {
+    filter: grayscale(0%);
+}
+
+.about-content {
+    flex: 1;
+}
+
+.about-content h2 {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.summary-text {
+    font-size: 1.15em;
+    line-height: 1.7;
+    margin-bottom: 30px;
+    font-weight: 400;
+}
+
+.details-grid {
+    display: flex;
+    gap: 30px;
+    margin: 40px 0;
+}
+
+.detail-card {
+    background-color: var(--light-bg);
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    flex: 1;
+}
+
+.detail-card h3 {
+    color: var(--accent-color);
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.final-note {
+    margin: 30px 0;
+    font-style: italic;
+    color: var(--primary-color);
+}
+
+/* --- 10. Responsiveness (Mobile First) --- */
+@media (max-width: 900px) {
+  /* General Adjustments */
+  h2 { font-size: 2em; }
+  
+  /* Hero Section Mobile */
+  .hero {
+    height: auto;
+    min-height: 100vh;
+  }
+  .hero-content { flex-direction: column; }
+  .hero-text {
+    padding-top: 100px;
+    padding-bottom: 50px;
+    order: 2;
+  }
+  .hero-text h2 {
+    font-size: 3em;
+    text-align: center;
+  }
+  .hero-text .role-text {
+    max-width: 100%;
+    text-align: center;
+  }
+  .hero-text .greeting { text-align: center; }
+  .cta-button { margin: 30px auto 0 auto; }
+  .main-photo {
+    min-height: 350px;
+    order: 1;
+  }
+
+  /* Projects/Skills Mobile */
+  .project-container {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  /* About Page Mobile */
+  .about-container {
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+  }
+  .about-image {
+      flex: 0 0 auto;
+      width: 80%;
+      max-width: 300px;
+  }
+  .about-content h2 { text-align: center; }
+  .details-grid {
+      flex-direction: column;
+      gap: 20px;
+  }
+  
+  /* Contact Form Mobile */
+  #contact form { padding: 20px; }
+}

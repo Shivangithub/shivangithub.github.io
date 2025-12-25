@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Me - Shivangi Pandey</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <h1 class="logo">Shivangi Pandey</h1>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="index.html#projects">Projects</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- About Section -->
+  <section id="about" class="section-padding">
+    <div class="about-container anim-fade-in delay-1">
+      
+      <div class="about-image">
+        <img src="shivPhoto.jpg" alt="Shivangi Pandey - Professional Photo">
+      </div>
+
+      <div class="about-content">
+        <h2>About Me</h2>
+        
+        <!-- Summary Block -->
+        <p class="summary-text">Hello! I'm **Shivangi Pandey**, a passionate Web Developer with a focus on creating elegant, efficient, and user-centric digital experiences. I thrive on turning complex problems into simple, beautiful, and intuitive interfaces.</p>
+        
+        <div class="details-grid">
+          
+          <!-- Skill/Focus Block -->
+          <div class="detail-card">
+            <h3>My Focus</h3>
+            <p>I specialize in the front-end, building **responsive** and **performant** websites using the latest standards in **HTML5**, **CSS3**, and **JavaScript** (ES6+).</p>
+          </div>
+
+          <!-- Education/Background Block -->
+          <div class="detail-card">
+            <h3>Background & Drive</h3>
+            <p>My background in **[Your Degree/Field of Study]** at **[Your University Name]** has equipped me with strong problem-solving skills and a deep understanding of logical structures. I am dedicated to **continuous learning**.</p>
+          </div>
+          
+        </div>
+
+        <!-- Call to action/Interests -->
+        <p class="final-note">When I'm not coding, you can find me **[Mention a Hobby, e.g., hiking, reading sci-fi, or learning a new language]**. Let's build something amazing together!</p>
+        
+        <a href="index.html#contact" class="cta-button">Contact Me Today</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© Shivangi Pandey 2025 | Web Developer</p>
+  </footer>
+
+  <!-- Animation & Smooth Scroll Script -->
+  <script>
+    // Smooth Scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener("click", function (e) {
+        e.preventDefault();
+        const targetId = this.getAttribute("href");
+        if (targetId === '#') return; 
+
+        document.querySelector(targetId).scrollIntoView({
+          behavior: "smooth"
+        });
+      });
+    });
+
+    // Intersection Observer for Scroll Animations (Replicated for this file)
+    const observerOptions = {
+      root: null,
+      rootMargin: "0px",
+      threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    // Apply observer to all elements with animation classes
+    document.querySelectorAll('.anim-slide-up, .anim-pop-up, .anim-slide-in, .anim-fade-in').forEach(el => {
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>

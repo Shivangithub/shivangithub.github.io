@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shivangi Pandey | Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Professional Font Link -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <h1 class="logo">Shivangi Pandey</h1>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section (Full-height, Two-Column Layout) -->
+  <section class="hero full-height">
+    <div class="hero-content">
+      <!-- Text side -->
+      <div class="hero-text anim-slide-in">
+        <p class="greeting">Hello, I'm</p>
+        <h2>Shivangi Pandey</h2>
+        <p class="role-text">I'm a **Web Developer** focused on building clean, functional, and user-centric applications.</p>
+        <a href="#projects" class="cta-button">View My Work</a>
+      </div>
+
+      <!-- Image side (Styled in CSS to cover the right half) -->
+      <div class="hero-image main-photo">
+        <!-- **IMPORTANT**: Ensure your photo is named shivPhoto.jpg -->
+        <img src="shivPhoto.jpg" alt="Shivangi Pandey - Profile Photo">
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="section-padding">
+    <h2>Skills & Technologies</h2>
+    <div class="skills-container">
+      <div class="skill anim-pop-up">HTML</div>
+      <div class="skill anim-pop-up delay-1">CSS</div>
+      <div class="skill anim-pop-up delay-2">Python</div>
+      <div class="skill anim-pop-up delay-3">JavaScript</div>
+      <div class="skill anim-pop-up delay-4">React</div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="section-padding">
+    <h2>Featured Projects</h2>
+    <div class="project-container">
+      <div class="project-card anim-slide-up">
+        <h3>Portfolio Website</h3>
+        <p>A responsive personal site built with modern HTML, CSS, and Flexbox.</p>
+      </div>
+
+      <div class="project-card anim-slide-up delay-1">
+        <h3>Todo App</h3>
+        <p>A simple task manager built with vanilla JavaScript and local storage.</p>
+      </div>
+
+      <div class="project-card anim-slide-up delay-2">
+        <h3>Weather App</h3>
+        <p>Real-time weather updates using the OpenWeather API with smooth animations.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section (Refined) -->
+  <section id="contact" class="section-padding">
+    <h2>Get In Touch</h2>
+    <p class="contact-subtext anim-fade-in delay-0">Have a project idea or a job opportunity? Send me a message!</p>
+    <form class="anim-fade-in delay-1">
+      <div class="input-group">
+        <input type="text" id="name" placeholder="Your Name" required>
+      </div>
+      
+      <div class="input-group">
+        <input type="email" id="email" placeholder="Your Email" required>
+      </div>
+
+      <div class="input-group">
+        <textarea id="message" placeholder="Your Message" rows="6" required></textarea>
+      </div>
+      
+      <button type="submit" class="cta-button">Send Message</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© Shivangi Pandey 2025 | Web Developer</p>
+  </footer>
+
+  <!-- Animation & Smooth Scroll Script -->
+  <script>
+    // Smooth Scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener("click", function (e) {
+        e.preventDefault();
+        const targetId = this.getAttribute("href");
+        if (targetId === '#') return; 
+
+        document.querySelector(targetId).scrollIntoView({
+          behavior: "smooth"
+        });
+      });
+    });
+
+    // Intersection Observer for Scroll Animations
+    const observerOptions = {
+      root: null,
+      rootMargin: "0px",
+      threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    // Apply observer to all elements with animation classes
+    document.querySelectorAll('.anim-slide-up, .anim-pop-up, .anim-slide-in, .anim-fade-in').forEach(el => {
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>
